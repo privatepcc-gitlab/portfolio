@@ -14,8 +14,13 @@ Plain HTML, CSS and JavaScript — no framework, no build step. Open
 index.html              markup and copy
 css/style.css           all styling, including the responsive layout
 js/main.js              menu, scroll highlighting, certificate viewer, copy buttons
-assets/certificates/    certificate images
+assets/certificates/    certificate images, shared by both designs
+v1/                     the earlier design, kept at /v1/
 ```
+
+The current design is dark with frosted-glass surfaces and a floating nav.
+An earlier version — deep green, with a sticky side rail — is still live at
+[/v1/](https://privatepcc-gitlab.github.io/portfolio/v1/).
 
 ## Sections
 
@@ -28,5 +33,6 @@ assets/certificates/    certificate images
 
 ## Notes
 
-The layout uses a sticky side rail on screens wider than 62rem and a collapsing
-top bar below that. Motion is limited and `prefers-reduced-motion` is respected.
+The nav is a floating blurred pill that collapses to a menu below 54rem.
+Glass surfaces fall back to solid panels where `backdrop-filter` is unsupported.
+Motion is limited to the hero entrance, and `prefers-reduced-motion` is respected.

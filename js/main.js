@@ -5,130 +5,78 @@
 (function () {
   'use strict';
 
-  /* ---------------------------------------------------------
-     Footer year
-     --------------------------------------------------------- */
   var yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
   /* ---------------------------------------------------------
-     Mobile menu
+     Nav: mobile menu
      --------------------------------------------------------- */
-  var menuBtn = document.getElementById('menuBtn');
-  var railNav = document.getElementById('railNav');
-  var railFoot = document.querySelector('.rail__foot');
+  var navEl = document.getElementById('nav');
+  var toggle = document.getElementById('navToggle');
+  var links = document.getElementById('navLinks');
 
   function setMenu(open) {
-    if (!menuBtn || !railNav) return;
-    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    railNav.classList.toggle('is-open', open);
-    if (railFoot) railFoot.classList.toggle('is-open', open);
+    if (!toggle || !links) return;
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    links.classList.toggle('is-open', open);
   }
 
-  if (menuBtn) {
-    menuBtn.addEventListener('click', function () {
-      setMenu(menuBtn.getAttribute('aria-expanded') !== 'true');
+  if (toggle) {
+    toggle.addEventListener('click', function () {
+      setMenu(toggle.getAttribute('aria-expanded') !== 'true');
     });
   }
 
-  if (railNav) {
-    railNav.addEventListener('click', function (e) {
+  if (links) {
+    links.addEventListener('click', function (e) {
       if (e.target.closest('a')) setMenu(false);
     });
   }
 
-  /* Reset the menu when we grow past the mobile breakpoint. */
-  var wide = window.matchMedia('(min-width: 62.0625rem)');
-  function onWidthChange(e) { if (e.matches) setMenu(false); }
-  if (wide.addEventListener) wide.addEventListener('change', onWidthChange);
-  else if (wide.addListener) wide.addListener(onWidthChange);
+  var wide = window.matchMedia('(min-width: 54.0625rem)');
+  function onWide(e) { if (e.matches) setMenu(false); }
+  if (wide.addEventListener) wide.addEventListener('change', onWide);
+  else if (wide.addListener) wide.addListener(onWide);
 
   /* ---------------------------------------------------------
-     Which section am I in — highlight the matching nav item
+     Nav: solidify once the page moves, and mark the section
+     you are currently in
      --------------------------------------------------------- */
-  var navLinks = document.querySelectorAll('.rail__nav a[data-nav]');
+  var navLinks = document.querySelectorAll('.nav__links a[data-nav]');
   var sections = [];
 
   Array.prototype.forEach.call(navLinks, function (link) {
-    var section = document.getElementById(link.getAttribute('data-nav'));
-    if (section) sections.push({ link: link, el: section });
+    var el = document.getElementById(link.getAttribute('data-nav'));
+    if (el) sections.push({ link: link, el: el });
   });
 
-  function clearCurrent() {
-    sections.forEach(function (s) { s.link.removeAttribute('aria-current'); });
-  }
+  function update() {
+    if (navEl) navEl.classList.toggle('is-stuck', window.scrollY > 24);
 
-  function updateCurrent() {
     if (!sections.length) return;
-
-    var marker = window.innerHeight * 0.35;
+    var marker = window.innerHeight * 0.38;
     var active = null;
 
     sections.forEach(function (s) {
       if (s.el.getBoundingClientRect().top <= marker) active = s;
     });
 
-    /* At the very bottom of the page, the last section wins. */
     if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 2) {
       active = sections[sections.length - 1];
     }
 
-    clearCurrent();
+    sections.forEach(function (s) { s.link.removeAttribute('aria-current'); });
     if (active) active.link.setAttribute('aria-current', 'true');
   }
 
-  var scrollQueued = false;
-  function onScroll() {
-    if (scrollQueued) return;
-    scrollQueued = true;
-    window.requestAnimationFrame(function () {
-      updateCurrent();
-      scrollQueued = false;
-    });
-  }
-
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
-  updateCurrent();
-
-  /* ---------------------------------------------------------
-     Certificates — only treat a card as viewable once its
-     image has actually loaded, so empty slots stay honest.
-     --------------------------------------------------------- */
-  var certButtons = document.querySelectorAll('.cert__btn');
-
-  Array.prototype.forEach.call(certButtons, function (btn) {
-    var frame = btn.querySelector('.cert__frame');
-    var img = btn.querySelector('img');
-    var title = btn.getAttribute('data-title') || 'Certificate';
-    if (!img || !frame) return;
-
-    function markLoaded() {
-      frame.classList.add('has-image');
-      img.alt = title;
-      btn.setAttribute('aria-label', 'View certificate: ' + title);
-    }
-
-    function markMissing() {
-      frame.classList.remove('has-image');
-      btn.setAttribute('aria-label', title + ' — certificate image not added yet');
-    }
-
-    if (img.complete) {
-      if (img.naturalWidth > 0) markLoaded(); else markMissing();
-    } else {
-      img.addEventListener('load', markLoaded);
-      img.addEventListener('error', markMissing);
-    }
-
-    btn.addEventListener('click', function () {
-      if (!frame.classList.contains('has-image')) {
-        toast('That certificate image has not been added yet');
-        return;
-      }
-      openViewer(img.currentSrc || img.src, title, btn);
-    });
-  });
+  var queued = false;
+  window.addEventListener('scroll', function () {
+    if (queued) return;
+    queued = true;
+    window.requestAnimationFrame(function () { update(); queued = false; });
+  }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
 
   /* ---------------------------------------------------------
      Certificate viewer
@@ -158,6 +106,21 @@
     if (lastFocused) lastFocused.focus();
   }
 
+  Array.prototype.forEach.call(document.querySelectorAll('.cert'), function (btn) {
+    var img = btn.querySelector('img');
+    var title = btn.getAttribute('data-title') || 'Certificate';
+    if (img) img.alt = title;
+    btn.setAttribute('aria-label', 'View certificate: ' + title);
+
+    btn.addEventListener('click', function () {
+      if (img && img.complete && img.naturalWidth === 0) {
+        toast('That certificate image could not be loaded');
+        return;
+      }
+      openViewer(btn.getAttribute('data-img'), title, btn);
+    });
+  });
+
   if (viewerClose) viewerClose.addEventListener('click', closeViewer);
 
   if (viewer) {
@@ -167,11 +130,7 @@
   }
 
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') {
-      closeViewer();
-      setMenu(false);
-    }
-    /* Keep tabbing inside the viewer while it is open. */
+    if (e.key === 'Escape') { closeViewer(); setMenu(false); }
     if (e.key === 'Tab' && viewer && !viewer.hidden) {
       e.preventDefault();
       viewerClose.focus();
@@ -189,13 +148,9 @@
     toastEl.textContent = message;
     toastEl.classList.add('is-on');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () {
-      toastEl.classList.remove('is-on');
-    }, 2200);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('is-on'); }, 2200);
   }
 
-  /* Older browsers, and pages opened straight from disk with file://,
-     don't get the Clipboard API — fall back to a hidden textarea. */
   function legacyCopy(text) {
     return new Promise(function (resolve, reject) {
       var ta = document.createElement('textarea');
@@ -210,16 +165,13 @@
       var ok = false;
       try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
       document.body.removeChild(ta);
-      ok ? resolve() : reject(new Error('execCommand copy failed'));
+      ok ? resolve() : reject(new Error('copy failed'));
     });
   }
 
   function copyText(text) {
     if (navigator.clipboard && window.isSecureContext) {
-      /* If the clipboard permission is refused, still try the old way. */
-      return navigator.clipboard.writeText(text).catch(function () {
-        return legacyCopy(text);
-      });
+      return navigator.clipboard.writeText(text).catch(function () { return legacyCopy(text); });
     }
     return legacyCopy(text);
   }
