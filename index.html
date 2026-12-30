@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prashant Kumar — Computer Science Student</title>
+<meta name="description" content="Prashant Kumar, third-year computer science student at Sir MVIT. I build web applications that turn messy input into a clear answer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="shell">
+
+  <!-- ───────────────────────── LEFT RAIL ───────────────────────── -->
+  <header class="rail">
+    <div class="rail__inner">
+
+      <div class="rail__top">
+        <a class="ident" href="#intro">
+          <span class="ident__name">Prashant <br>Kumar</span>
+        </a>
+        <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="railNav">
+          <span class="menu-btn__bars" aria-hidden="true"><i></i><i></i></span>
+          <span class="menu-btn__text">Menu</span>
+        </button>
+      </div>
+
+      <p class="ident__role">
+        Computer science and engineering<br>
+        Third year, Sir MVIT
+      </p>
+
+      <nav class="rail__nav" id="railNav" aria-label="Sections">
+        <ul>
+          <li><a href="#about" data-nav="about">About</a></li>
+          <li><a href="#skills" data-nav="skills">Skills</a></li>
+          <li><a href="#work" data-nav="work">Work</a></li>
+          <li><a href="#certificates" data-nav="certificates">Certificates</a></li>
+          <li><a href="#contact" data-nav="contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="rail__foot">
+        <a href="https://github.com/privatepcc-gitlab" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/prashant-kumar-2a1661383" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ───────────────────────── CONTENT ───────────────────────── -->
+  <main class="stream" id="main">
+
+    <!-- INTRO -->
+    <section class="intro" id="intro">
+      <p class="intro__statement">
+        I build software that turns messy input — a résumé, a month of
+        spending — into a clear answer.
+      </p>
+      <p class="intro__sub">
+        Third-year computer science student at Sir M. Visvesvaraya Institute of Technology,
+        Bengaluru. Most of what I know, I learned by building something that didn't work yet.
+      </p>
+      <p class="intro__actions">
+        <a class="btn" href="#work">See the work</a>
+        <a class="btn btn--quiet" href="#contact">Get in touch</a>
+      </p>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="block" id="about">
+      <h2 class="block__title">About</h2>
+      <div class="prose">
+        <p>
+          I'm in my third year of a computer science degree, and I spend most of my
+          free time on side projects that solve a problem I actually have. That's
+          where both of the projects below came from — one out of wondering which
+          jobs I was genuinely qualified for, the other out of losing track of where
+          my month's money went.
+        </p>
+        <p>
+          I work mainly in Python on the backend and plain JavaScript on the front,
+          and I'm learning React and machine learning properly rather than quickly.
+          I care about programs that are honest with the person using them: if a tool
+          can't answer something, it should say so instead of guessing.
+        </p>
+        <p>
+          I'm looking for an internship where I can work on real software with people
+          who'll tell me when I'm wrong.
+        </p>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="block" id="skills">
+      <h2 class="block__title">Skills</h2>
+      <p class="block__lede">What I’ve built with so far, from coursework and from my own projects.</p>
+
+      <div class="ledger">
+
+        <div class="ledger__group">
+          <h3 class="ledger__head">Languages</h3>
+          <ul class="ledger__list">
+            <li class="skill">Python</li>
+            <li class="skill">JavaScript</li>
+            <li class="skill">Java</li>
+            <li class="skill">C</li>
+            <li class="skill">C++</li>
+          </ul>
+        </div>
+
+        <div class="ledger__group">
+          <h3 class="ledger__head">Web</h3>
+          <ul class="ledger__list">
+            <li class="skill">HTML</li>
+            <li class="skill">CSS</li>
+            <li class="skill">Flask</li>
+            <li class="skill">FastAPI</li>
+            <li class="skill">React</li>
+          </ul>
+        </div>
+
+        <div class="ledger__group">
+          <h3 class="ledger__head">Data and tools</h3>
+          <ul class="ledger__list">
+            <li class="skill">SQL and DBMS</li>
+            <li class="skill">Git and GitHub</li>
+            <li class="skill">scikit-learn</li>
+          </ul>
+        </div>
+
+      </div>
+
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section class="block" id="work">
+      <h2 class="block__title">Work</h2>
+
+      <article class="project">
+        <div class="project__head">
+          <h3 class="project__name">Job Hunt</h3>
+          <span class="project__state project__state--live">Working</span>
+        </div>
+        <p class="project__line">
+          Upload a résumé and it tells you which jobs you can actually apply for —
+          and which ones you're one skill short of.
+        </p>
+        <div class="prose prose--tight">
+          <p>
+            It reads a PDF, DOCX or TXT résumé, pulls out the skills, and estimates the
+            level of each one from evidence rather than from what the résumé claims:
+            a skill listed in a bullet counts for less than one used at an internship.
+            It then scores 39 job roles and sorts them into three lanes — apply,
+            almost there, or skip — and a role is only ever recommended when every
+            must-have skill is met at the required level.
+          </p>
+          <p>
+            Once a résumé is analysed it searches Internshala, Shine and Apna for
+            live postings and labels each one against you. It respects robots.txt and
+            waits between requests, so it stays a polite scraper.
+          </p>
+        </div>
+        <ul class="tags">
+          <li>Python</li><li>FastAPI</li><li>scikit-learn</li><li>React</li><li>Vite</li><li>pdfplumber</li>
+        </ul>
+        <p class="project__links">
+          <a href="https://github.com/privatepcc-gitlab/nowkri" target="_blank" rel="noopener">View the code on GitHub</a>
+        </p>
+      </article>
+
+      <article class="project">
+        <div class="project__head">
+          <h3 class="project__name">Spendly</h3>
+          <span class="project__state">In progress</span>
+        </div>
+        <p class="project__line">
+          An expense tracker for people who want to know where the month went.
+        </p>
+        <div class="prose prose--tight">
+          <p>
+            A Flask web application with its own landing page, registration and login
+            flow, built on server-rendered templates. The expense logging, profile and
+            reporting screens are what I'm building now — I'm putting the data model in
+            first rather than bolting storage on at the end.
+          </p>
+        </div>
+        <ul class="tags">
+          <li>Python</li><li>Flask</li><li>Jinja</li><li>HTML</li><li>CSS</li><li>SQL</li>
+        </ul>
+        <p class="project__links">
+          <a href="https://github.com/privatepcc-gitlab/spendly" target="_blank" rel="noopener">View the code on GitHub</a>
+        </p>
+      </article>
+
+      <p class="work__more">
+        <a href="https://github.com/privatepcc-gitlab?tab=repositories" target="_blank" rel="noopener">Everything else I've pushed</a>
+      </p>
+    </section>
+
+    <!-- CERTIFICATES -->
+    <section class="block" id="certificates">
+      <h2 class="block__title">Certificates</h2>
+      <p class="block__lede">Courses finished outside the syllabus. Select one to see the full certificate.</p>
+
+      <ul class="certs" id="certs">
+
+        <li class="cert">
+          <button class="cert__btn" type="button"
+                  data-img="assets/certificates/dsa-basics.jpg"
+                  data-title="Basics of Data Structures and Algorithms">
+            <span class="cert__frame">
+              <img src="assets/certificates/dsa-basics.jpg" alt="">
+              <span class="cert__empty">Add dsa-basics.jpg</span>
+            </span>
+            <span class="cert__meta">
+              <span class="cert__title">Basics of Data Structures and Algorithms</span>
+              <span class="cert__issuer">Simplilearn SkillUp, December 2025</span>
+            </span>
+          </button>
+        </li>
+
+        <li class="cert">
+          <button class="cert__btn" type="button"
+                  data-img="assets/certificates/oops-java.jpg"
+                  data-title="OOPs in Java">
+            <span class="cert__frame">
+              <img src="assets/certificates/oops-java.jpg" alt="">
+              <span class="cert__empty">Add oops-java.jpg</span>
+            </span>
+            <span class="cert__meta">
+              <span class="cert__title">OOPs in Java</span>
+              <span class="cert__issuer">Simplilearn SkillUp, December 2025</span>
+            </span>
+          </button>
+        </li>
+
+        <li class="cert">
+          <button class="cert__btn" type="button"
+                  data-img="assets/certificates/operating-systems.jpg"
+                  data-title="Operating Systems Basics">
+            <span class="cert__frame">
+              <img src="assets/certificates/operating-systems.jpg" alt="">
+              <span class="cert__empty">Add operating-systems.jpg</span>
+            </span>
+            <span class="cert__meta">
+              <span class="cert__title">Operating Systems Basics</span>
+              <span class="cert__issuer">Cisco Networking Academy, December 2025</span>
+            </span>
+          </button>
+        </li>
+
+        <li class="cert">
+          <button class="cert__btn" type="button"
+                  data-img="assets/certificates/networking-basics.jpg"
+                  data-title="Networking Basics">
+            <span class="cert__frame">
+              <img src="assets/certificates/networking-basics.jpg" alt="">
+              <span class="cert__empty">Add networking-basics.jpg</span>
+            </span>
+            <span class="cert__meta">
+              <span class="cert__title">Networking Basics</span>
+              <span class="cert__issuer">Cisco Networking Academy, December 2026</span>
+            </span>
+          </button>
+        </li>
+
+        <li class="cert">
+          <button class="cert__btn" type="button"
+                  data-img="assets/certificates/intro-networking.jpg"
+                  data-title="Introduction to Computer Networking">
+            <span class="cert__frame">
+              <img src="assets/certificates/intro-networking.jpg" alt="">
+              <span class="cert__empty">Add intro-networking.jpg</span>
+            </span>
+            <span class="cert__meta">
+              <span class="cert__title">Introduction to Computer Networking</span>
+              <span class="cert__issuer">Simplilearn SkillUp, December 2026</span>
+            </span>
+          </button>
+        </li>
+
+        <li class="cert">
+          <button class="cert__btn" type="button"
+                  data-img="assets/certificates/design-thinking.jpg"
+                  data-title="Design Thinking for Beginners">
+            <span class="cert__frame">
+              <img src="assets/certificates/design-thinking.jpg" alt="">
+              <span class="cert__empty">Add design-thinking.jpg</span>
+            </span>
+            <span class="cert__meta">
+              <span class="cert__title">Design Thinking for Beginners</span>
+              <span class="cert__issuer">Simplilearn SkillUp, January 2025</span>
+            </span>
+          </button>
+        </li>
+
+      </ul>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="block" id="contact">
+      <h2 class="block__title">Contact</h2>
+      <p class="block__lede">
+        The quickest way to reach me is email. I read everything, and I answer within a day or two.
+      </p>
+
+      <ul class="contact">
+        <li class="contact__row">
+          <span class="contact__label">Email</span>
+          <a class="contact__value" href="mailto:privatepcc@gmail.com" id="emailLink">privatepcc@gmail.com</a>
+          <button class="copy" type="button" data-copy="privatepcc@gmail.com">Copy</button>
+        </li>
+        <li class="contact__row">
+          <span class="contact__label">GitHub</span>
+          <a class="contact__value" href="https://github.com/privatepcc-gitlab" target="_blank" rel="noopener">github.com/privatepcc-gitlab</a>
+        </li>
+        <li class="contact__row">
+          <span class="contact__label">LinkedIn</span>
+          <a class="contact__value" href="https://www.linkedin.com/in/prashant-kumar-2a1661383" target="_blank" rel="noopener">linkedin.com/in/prashant-kumar</a>
+        </li>
+      </ul>
+    </section>
+
+    <footer class="foot">
+      <p>Built from scratch by Prashant Kumar. <span id="year"></span></p>
+    </footer>
+
+  </main>
+</div>
+
+<!-- Certificate viewer -->
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Certificate" hidden>
+  <button class="viewer__close" id="viewerClose" type="button" aria-label="Close">Close</button>
+  <figure class="viewer__fig">
+    <img id="viewerImg" src="" alt="">
+    <figcaption id="viewerCap"></figcaption>
+  </figure>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
